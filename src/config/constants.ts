@@ -23,6 +23,13 @@ export const CATEGORY_SLUGS = {
 /** Products in the homepage "Handpicked for You" section: all on desktop, the first half on phones (backend allows up to 24). */
 export const HOME_PICKS_LIMIT = 8;
 
+/**
+ * Delivery is free on orders of this many rupees or more; 0 = free on every order.
+ * MUST match the backend's FREE_SHIPPING_FROM (shreeni-backend/src/modules/orders/order-pricing.ts),
+ * which is what's actually charged. The cart uses it to show "Free delivery" or a progress bar.
+ */
+export const FREE_DELIVERY_FROM = 0;
+
 /** Products per page on listing pages (backend allows up to 48). */
 export const PRODUCTS_PER_PAGE = 24;
 

@@ -8,6 +8,7 @@ import AddressBook from "@/components/address/AddressBook";
 import AddressFields, { focusFirstAddressError } from "@/components/address/AddressFields";
 import Input from "@/components/ui/Input";
 import IndiaPhonePrefix from "@/components/ui/IndiaPhonePrefix";
+import CheckoutSteps from "./CheckoutSteps";
 import OrderSummary, { needsSize } from "./OrderSummary";
 import PlaceOrderPanel from "./PlaceOrderPanel";
 import { useCheckoutQuote } from "./useCheckoutQuote";
@@ -51,12 +52,12 @@ function readGuest(): GuestDraft {
 
 function Section({ step, title, done, children }: { step: number; title: string; done?: boolean; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={`step-${step}`} className="rounded-lg border border-border bg-surface p-5 sm:p-6">
-      <h2 id={`step-${step}`} className="mb-5 flex items-center gap-3 font-serif text-xl font-semibold text-dark">
+    <section aria-labelledby={`step-${step}`} className="rounded-2xl border border-border bg-surface p-5 shadow-[0_12px_32px_-24px_rgba(50,21,27,0.4)] sm:p-7">
+      <h2 id={`step-${step}`} className="mb-6 flex items-center gap-3 font-serif text-xl font-semibold text-dark">
         <span
           aria-hidden="true"
-          className={`flex h-7 w-7 items-center justify-center rounded-full text-sm font-semibold ${
-            done ? "bg-green-600 text-white" : "bg-primary text-surface"
+          className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${
+            done ? "bg-secondary text-surface" : "border-2 border-secondary text-secondary"
           }`}
         >
           {done ? <CheckCircle2 className="h-4 w-4" /> : step}
@@ -128,10 +129,13 @@ export default function CheckoutView() {
 
   if (placedNumber) {
     return (
-      <div role="status" className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-lg border border-border bg-surface p-10 text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
-        <p className="font-medium text-dark">Order placed! Taking you to your confirmation…</p>
-      </div>
+      <>
+        <CheckoutSteps current={3} />
+        <div role="status" className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-10 text-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
+          <p className="font-medium text-dark">Order placed! Taking you to your confirmation…</p>
+        </div>
+      </>
     );
   }
 
@@ -151,12 +155,19 @@ export default function CheckoutView() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto max-w-md rounded-lg border border-border bg-surface p-10 text-center">
-        <ShoppingBag className="mx-auto h-10 w-10 text-secondary" aria-hidden="true" />
-        <h1 className="mt-4 font-serif text-2xl font-semibold text-dark">Your cart is empty</h1>
+      <div className="mx-auto flex max-w-md flex-col items-center rounded-2xl border border-border bg-surface px-8 py-12 text-center">
+        <div className="rounded-t-full border border-secondary/50 p-1.5">
+          <div className="flex h-24 w-20 items-center justify-center rounded-t-full bg-background">
+            <ShoppingBag className="h-8 w-8 text-secondary" strokeWidth={1.4} aria-hidden="true" />
+          </div>
+        </div>
+        <h2 className="mt-6 font-serif text-2xl font-semibold text-dark">Your bag is empty</h2>
         <p className="mt-2 text-sm text-muted">Add a saree you love, then come back to check out.</p>
-        <Link href="/" className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-surface hover:bg-dark">
-          Continue shopping
+        <Link
+          href="/sarees"
+          className="mt-6 inline-flex h-12 items-center rounded-md bg-primary px-7 text-sm font-semibold uppercase tracking-[0.18em] text-surface transition-colors hover:bg-dark"
+        >
+          Explore sarees
         </Link>
       </div>
     );
@@ -260,10 +271,16 @@ export default function CheckoutView() {
   /* ───── review ───── */
   if (review) {
     return (
+      <>
+      <CheckoutSteps current={2} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         <div className="space-y-5">
           <OrderSummary variant="bar" items={items} subtotal={subtotal} count={itemCount} quote={quote} />
-          <div ref={reviewRef} tabIndex={-1} className="rounded-lg border border-border bg-surface p-5 outline-none sm:p-6">
+          <div
+            ref={reviewRef}
+            tabIndex={-1}
+            className="rounded-2xl border border-border bg-surface p-5 shadow-[0_12px_32px_-24px_rgba(50,21,27,0.4)] outline-none sm:p-7"
+          >
             <h2 className="font-serif text-xl font-semibold text-dark">Review your details</h2>
             <dl className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
               <div>
@@ -316,11 +333,14 @@ export default function CheckoutView() {
         </div>
         <OrderSummary variant="sidebar" items={items} subtotal={subtotal} count={itemCount} quote={quote} />
       </div>
+      </>
     );
   }
 
   /* ───── form ───── */
   return (
+    <>
+    <CheckoutSteps current={1} />
     <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
       <div className="space-y-5">
         <OrderSummary variant="bar" items={items} subtotal={subtotal} count={itemCount} quote={quote} />
@@ -380,12 +400,12 @@ export default function CheckoutView() {
                   </span>
                 </p>
                 <div className="flex shrink-0 gap-2">
-                  <Link href="/account?next=/checkout" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-surface hover:bg-dark">
+                  <Link href="/account?next=/checkout" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-surface hover:bg-dark">
                     Sign in
                   </Link>
                   <Link
                     href="/account?mode=signup&next=/checkout"
-                    className="rounded-full border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-surface"
+                    className="rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary hover:text-surface"
                   >
                     Sign up
                   </Link>
@@ -462,7 +482,7 @@ export default function CheckoutView() {
           <button
             type="button"
             onClick={continueToReview}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark sm:w-auto"
+            className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-md bg-primary px-8 text-sm font-semibold uppercase tracking-[0.18em] text-surface shadow-sm transition-colors hover:bg-dark sm:w-auto"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" /> Deliver here &amp; continue
           </button>
@@ -471,6 +491,7 @@ export default function CheckoutView() {
 
       <OrderSummary variant="sidebar" items={items} subtotal={subtotal} count={itemCount} quote={quote} />
     </div>
+    </>
   );
 }
 

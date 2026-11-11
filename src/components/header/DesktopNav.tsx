@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,23 +24,37 @@ const CLOSE_DELAY = 160;
 
 type Props = { links: NavLink[]; weaves: MenuWeave[]; whatsappHref: string };
 
+/**
+ * Reports the current path to the menu. Kept in its own tiny component inside <Suspense>: with
+ * Cache Components, usePathname() suspends while prerendering pages whose URL isn't known at
+ * build time (e.g. product pages not in generateStaticParams), and the header is on every page.
+ */
+function RouteWatcher({ onRoute }: { onRoute: (path: string) => void }) {
+  const pathname = usePathname();
+  useEffect(() => onRoute(pathname), [pathname, onRoute]);
+  return null;
+}
+
 /** Desktop navigation: "Sarees" opens a full-width mega-menu, the others a small dropdown card. */
 export default function DesktopNav({ links, weaves, whatsappHref }: Props) {
   const [open, setOpen] = useState<string | null>(null);
+  /** Current path, known after hydration (null while prerendered: no section is highlighted). */
+  const [pathname, setPathname] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const navRef = useRef<HTMLElement>(null);
-  const pathname = usePathname();
+
+  // New page: remember where we are and close any open menu.
+  const onRoute = useCallback((path: string) => {
+    setPathname(path);
+    setOpen(null);
+  }, []);
 
   const schedule = useCallback((next: string | null, delay: number) => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(next), delay);
   }, []);
 
-  // Close on navigation, Escape, or a click outside.
-  useEffect(() => {
-    const id = window.setTimeout(() => setOpen(null), 0);
-    return () => window.clearTimeout(id);
-  }, [pathname]);
+  // Close on Escape or a click outside (navigation is handled by RouteWatcher).
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -61,10 +75,14 @@ export default function DesktopNav({ links, weaves, whatsappHref }: Props) {
   }, [open]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href.split("/").slice(0, 2).join("/")));
+  const isActive = (href: string) =>
+    pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href.split("/").slice(0, 2).join("/")));
 
   return (
     <nav ref={navRef} aria-label="Main" className="hidden h-full items-center gap-7 md:flex lg:gap-9">
+      <Suspense fallback={null}>
+        <RouteWatcher onRoute={onRoute} />
+      </Suspense>
       {links.map((link) => {
         const hasMenu = Boolean(link.items?.length);
         const isOpen = open === link.label;

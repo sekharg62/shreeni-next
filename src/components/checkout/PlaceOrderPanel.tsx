@@ -54,7 +54,7 @@ export default function PlaceOrderPanel(p: Props) {
       {/* Coupon */}
       <section
         aria-labelledby="coupon-heading"
-        className="rounded-lg border border-border bg-surface p-5 sm:p-6"
+        className="rounded-2xl border border-border bg-surface p-5 shadow-[0_12px_32px_-24px_rgba(50,21,27,0.4)] sm:p-7"
       >
         <h2
           id="coupon-heading"
@@ -129,7 +129,7 @@ export default function PlaceOrderPanel(p: Props) {
       {/* Payment */}
       <section
         aria-labelledby="payment-heading"
-        className="rounded-lg border border-border bg-surface p-5 sm:p-6"
+        className="rounded-2xl border border-border bg-surface p-5 shadow-[0_12px_32px_-24px_rgba(50,21,27,0.4)] sm:p-7"
       >
         <h2
           id="payment-heading"
@@ -146,9 +146,9 @@ export default function PlaceOrderPanel(p: Props) {
             {options.map((o) => (
               <label
                 key={o.value}
-                className={`flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3.5 text-sm transition-colors ${
+                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-4 text-sm transition-colors ${
                   p.payment === o.value
-                    ? "border-primary bg-primary/5"
+                    ? "border-primary bg-primary/5 shadow-[inset_0_0_0_1px_var(--color-primary)]"
                     : "border-border hover:border-primary/50"
                 }`}
               >
@@ -174,7 +174,7 @@ export default function PlaceOrderPanel(p: Props) {
             <button
               type="button"
               disabled
-              className="mt-5 inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-primary/50 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-surface"
+              className="mt-5 inline-flex h-14 w-full cursor-not-allowed items-center justify-center gap-2 rounded-md bg-primary/50 px-6 text-sm font-semibold uppercase tracking-[0.18em] text-surface"
             >
               <Clock className="h-4 w-4" aria-hidden="true" /> Orders open soon
             </button>
@@ -194,7 +194,7 @@ export default function PlaceOrderPanel(p: Props) {
                 p.quoteLoading ||
                 !p.quote?.canPlaceOrder
               }
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-4 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark disabled:cursor-not-allowed disabled:bg-primary/50"
+              className="mt-5 inline-flex h-14 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold uppercase tracking-[0.18em] text-surface shadow-sm transition-[background-color,transform] duration-200 hover:bg-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-primary/50"
             >
               {p.placing ? (
                 <>

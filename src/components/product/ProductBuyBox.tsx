@@ -137,6 +137,8 @@ export default function ProductBuyBox({
         size: variant.size,
         name,
         price: variant.price,
+        // Struck-through price, so the bag can show the saving straight away (the server refresh confirms it).
+        compareAtPrice: variant.compareAtPrice,
         image,
         maxQuantity: variant.available,
         category,
