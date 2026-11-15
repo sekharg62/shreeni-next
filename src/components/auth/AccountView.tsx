@@ -22,7 +22,7 @@ function formatPhone(phone: string): string {
 }
 
 /** /account: sign-in / sign-up for guests, the account overview when signed in. */
-export default function AccountView() {
+export default function AccountView({ showcaseImage = null }: { showcaseImage?: string | null }) {
   const { user, status, displayName, signOut } = useAuth();
   const toast = useToast();
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function AccountView() {
 
   if (status === "loading" || (status === "signed-in" && next)) {
     return (
-      <div aria-busy="true" aria-label="Loading your account" className="mx-auto w-full max-w-md rounded-lg border border-border bg-surface p-8 shadow-sm">
+      <div aria-busy="true" aria-label="Loading your account" className="mx-auto w-full max-w-md rounded-2xl border border-border bg-surface p-8 shadow-sm">
         <div className="mx-auto h-10 w-56 animate-pulse rounded-full bg-background" />
         <div className="mt-8 space-y-4">
           {[0, 1, 2].map((i) => (
@@ -51,13 +51,10 @@ export default function AccountView() {
   if (status === "guest" || !user) {
     return (
       <>
-        {next && (
-          <p className="mx-auto mb-4 max-w-md rounded-md bg-background px-4 py-3 text-center text-sm text-dark">
-            Please sign in to continue.
-          </p>
-        )}
         <AuthForm
           initialMode={initialMode}
+          showcaseImage={showcaseImage}
+          notice={next ? "Please sign in to continue." : null}
           onSuccess={(customer, mode) => {
             const name = customer.firstName || "there";
             toast.success(mode === "signup" ? `Welcome to Shreeni, ${name}!` : `Welcome back, ${name}!`);

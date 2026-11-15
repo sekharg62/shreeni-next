@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import IndiaPhonePrefix from "@/components/ui/IndiaPhonePrefix";
 import AutoHeight from "@/components/ui/AutoHeight";
+import AuthShowcase from "./AuthShowcase";
 import { useAuth } from "@/context/AuthContext";
 import { getApiErrorMessage, getApiErrorStatus } from "@/lib/api";
 import type { Customer } from "@/types/auth";
@@ -69,9 +70,13 @@ type Props = {
   initialMode?: AuthMode;
   /** Called after a successful sign-in or sign-up (e.g. to redirect). */
   onSuccess?: (customer: Customer, mode: AuthMode) => void;
+  /** Saree photo for the split-screen side (null: burgundy jaal panel). */
+  showcaseImage?: string | null;
+  /** Shown above the form, e.g. "Please sign in to continue." */
+  notice?: string | null;
 };
 
-export default function AuthForm({ initialMode = "signin", onSuccess }: Props) {
+export default function AuthForm({ initialMode = "signin", onSuccess, showcaseImage = null, notice = null }: Props) {
   const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [fields, setFields] = useState<Fields>(EMPTY);
@@ -148,7 +153,18 @@ export default function AuthForm({ initialMode = "signin", onSuccess }: Props) {
   };
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-sm sm:p-8">
+    // Split screen: saree photo (desktop side panel / phone banner) + the form.
+    <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_70px_-40px_rgba(50,21,27,0.55)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="hidden lg:block">
+        <AuthShowcase mode={mode} image={showcaseImage} />
+      </div>
+      <div className="lg:hidden">
+        <AuthShowcase mode={mode} image={showcaseImage} compact />
+      </div>
+
+      <div className="px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
+      <div className="mx-auto w-full max-w-md">
+      {notice && <p className="mb-5 rounded-lg bg-background px-4 py-3 text-center text-sm text-dark">{notice}</p>}
       {/* Mode tabs */}
       <div role="tablist" aria-label="Account" className="mb-8 grid grid-cols-2 rounded-full bg-background p-1">
         {(["signin", "signup"] as AuthMode[]).map((m) => (
@@ -168,7 +184,7 @@ export default function AuthForm({ initialMode = "signin", onSuccess }: Props) {
       </div>
 
       <div className="mb-6 text-center">
-        <h1 className="font-serif text-2xl font-semibold text-primary">{isSignup ? "Create your account" : "Welcome back"}</h1>
+        <h1 className="font-serif text-3xl font-semibold text-dark">{isSignup ? "Create your account" : "Sign in"}</h1>
         <p className="mt-1 text-sm text-muted">
           {isSignup ? "Join Shreeni to review sarees, shop faster and track orders." : "Sign in to continue to your account."}
         </p>
@@ -306,6 +322,8 @@ export default function AuthForm({ initialMode = "signin", onSuccess }: Props) {
           {isSignup ? "Sign in" : "Create an account"}
         </button>
       </p>
+      </div>
+      </div>
     </div>
   );
 }
