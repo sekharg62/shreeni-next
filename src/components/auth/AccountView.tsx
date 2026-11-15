@@ -145,7 +145,7 @@ export default function AccountView({ showcaseImage = null }: { showcaseImage?: 
           signOut();
           toast.info("You've been signed out");
         }}
-        className="mt-8 inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-dark transition-colors hover:border-primary hover:text-primary"
+        className="mt-8 inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-semibold text-dark transition-colors hover:border-primary hover:text-primary"
       >
         <LogOut className="h-4 w-4" aria-hidden="true" /> Sign out
       </button>

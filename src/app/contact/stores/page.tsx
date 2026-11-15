@@ -46,7 +46,7 @@ export default function StoreLocatorPage() {
       <section className="bg-surface py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">Store Locator</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Store Locator</p>
             <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-dark sm:text-5xl">Visit us in person</h1>
             <div className="mx-auto mt-6 h-0.5 w-16 bg-secondary" />
             <p className="mt-6 text-lg leading-relaxed text-muted">
@@ -108,7 +108,7 @@ export default function StoreLocatorPage() {
                   href={location.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
                 >
                   <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions
                 </a>
@@ -116,7 +116,7 @@ export default function StoreLocatorPage() {
                   href={whatsappHref("Hi Shreeni! I'd like to visit the store.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-surface"
+                  className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-surface"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp us
                 </a>

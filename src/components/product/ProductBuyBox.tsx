@@ -243,11 +243,11 @@ export default function ProductBuyBox({
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
             aria-pressed={wishlisted}
             className={`inline-flex h-13 w-13 shrink-0 items-center justify-center rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-              wishlisted ? "border-red-200 bg-red-50 text-red-500" : "border-border text-dark hover:border-dark"
+              wishlisted ? "border-primary/30 bg-primary/5 text-primary" : "border-border text-dark hover:border-dark"
             }`}
           >
             <Heart
-              className={`h-5 w-5 transition-colors ${wishlisted ? `fill-red-500 text-red-500 ${heartTapped ? "heart-pop" : ""}` : ""}`}
+              className={`h-5 w-5 transition-colors ${wishlisted ? `fill-primary text-primary ${heartTapped ? "heart-pop" : ""}` : ""}`}
               strokeWidth={1.75}
               aria-hidden="true"
             />

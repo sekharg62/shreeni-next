@@ -112,7 +112,7 @@ export default function DeliveryCheck() {
       <div id={`${id}-result`} aria-live="polite" className="mt-2 min-h-5 text-xs">
         {state.kind === "found" && (
           <p className="flex items-start gap-1.5 text-dark">
-            <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0 text-green-700" aria-hidden="true" />
+            <CheckCircle2 className="mt-px h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />
             <span>
               Delivering to{" "}
               <span className="font-semibold">

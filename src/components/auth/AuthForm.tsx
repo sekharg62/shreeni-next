@@ -279,7 +279,7 @@ export default function AuthForm({ initialMode = "signin", onSuccess, showcaseIm
                   return (
                     <li
                       key={r.label}
-                      className={`flex items-center gap-1.5 ${ok ? "text-green-700" : bad ? "text-red-600" : "text-muted"}`}
+                      className={`flex items-center gap-1.5 ${ok ? "text-success" : bad ? "text-red-600" : "text-muted"}`}
                     >
                       <Check className={`h-3.5 w-3.5 ${ok ? "opacity-100" : "opacity-30"}`} aria-hidden="true" />
                       {r.label}
@@ -317,7 +317,7 @@ export default function AuthForm({ initialMode = "signin", onSuccess, showcaseIm
         <button
           type="button"
           onClick={() => switchMode(isSignup ? "signin" : "signup")}
-          className="font-semibold text-primary hover:text-secondary"
+          className="font-semibold text-primary hover:text-gold"
         >
           {isSignup ? "Sign in" : "Create an account"}
         </button>

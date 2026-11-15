@@ -30,7 +30,7 @@ const box = "rounded-lg border border-border bg-surface p-6";
 function MyReviewStatus({ review }: { review: MyReview }) {
   const state = {
     PENDING: { icon: Clock, tone: "text-amber-700", title: "Thanks! Your review is awaiting approval", text: "We check every review before it appears. This usually takes a day or two." },
-    APPROVED: { icon: CheckCircle2, tone: "text-green-700", title: "You reviewed this saree", text: "Your review is published below. Thank you for sharing!" },
+    APPROVED: { icon: CheckCircle2, tone: "text-success", title: "You reviewed this saree", text: "Your review is published below. Thank you for sharing!" },
     REJECTED: { icon: XCircle, tone: "text-red-600", title: "Your review wasn't published", text: "It didn't meet our review guidelines. Contact us if you think this is a mistake." },
   }[review.status];
   const Icon = state.icon;
@@ -103,13 +103,13 @@ export default function WriteReview({ slug, productName, isFirst }: Props) {
         <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href={`/account?next=${next}`}
-            className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark"
+            className="rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark"
           >
             Sign in
           </Link>
           <Link
             href={`/account?mode=signup&next=${next}`}
-            className="rounded-full border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface"
+            className="rounded-md border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface"
           >
             Create an account
           </Link>
@@ -130,7 +130,7 @@ export default function WriteReview({ slug, productName, isFirst }: Props) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark"
+          className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark"
         >
           <PenLine className="h-4 w-4" aria-hidden="true" /> Write a review
         </button>
@@ -278,7 +278,7 @@ export default function WriteReview({ slug, productName, isFirst }: Props) {
           type="submit"
           disabled={busy}
           aria-busy={busy}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark disabled:opacity-60"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {busy ? "Submitting…" : "Submit review"}

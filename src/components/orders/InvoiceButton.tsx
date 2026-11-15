@@ -60,7 +60,7 @@ export default function InvoiceButton({ fetchPdf, invoiceNumber, orderNumber, cl
       type="button"
       onClick={() => void download()}
       disabled={busy}
-      className={`inline-flex items-center justify-center gap-2 rounded-full border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-md border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface disabled:opacity-60 ${className}`}
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <FileDown className="h-4 w-4" aria-hidden="true" />}
       {busy ? "Preparing…" : "Download invoice"}

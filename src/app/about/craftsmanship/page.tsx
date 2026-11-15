@@ -94,7 +94,7 @@ export default function CraftsmanshipPage() {
       <section className="bg-surface py-20 sm:py-28">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">Craftsmanship</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Craftsmanship</p>
             <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-dark sm:text-5xl">
               Every thread, placed by hand
             </h1>
@@ -123,7 +123,7 @@ export default function CraftsmanshipPage() {
                   href={`/sarees/${w.slug}`}
                   className="group flex h-full flex-col rounded-lg border border-border bg-surface p-6 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-secondary">{w.origin}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold">{w.origin}</p>
                   <h3 className="mt-2 font-serif text-xl font-semibold text-dark">{w.name}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{w.body}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
@@ -207,13 +207,13 @@ export default function CraftsmanshipPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/about/story"
-                className="inline-flex items-center justify-center rounded-full border border-surface/60 px-6 py-3 text-sm font-semibold uppercase tracking-wider transition-colors hover:bg-surface hover:text-primary"
+                className="inline-flex items-center justify-center rounded-md border border-surface/60 px-6 py-3 text-sm font-semibold uppercase tracking-wider transition-colors hover:bg-surface hover:text-primary"
               >
                 Our story
               </Link>
               <Link
                 href="/sarees/baluchori"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-surface px-6 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-background"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-surface px-6 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-background"
               >
                 Shop Baluchori <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

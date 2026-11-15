@@ -13,7 +13,7 @@ export default function SectionTitle({
   const center = align === "center";
   return (
     <div className={center ? "text-center" : undefined}>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">{eyebrow}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">{eyebrow}</p>
       <h2 id={id} className="mt-2 font-serif text-2xl font-semibold text-dark sm:text-3xl">
         {title}
       </h2>

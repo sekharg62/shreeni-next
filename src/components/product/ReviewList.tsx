@@ -68,7 +68,7 @@ export default function ReviewList({ slug, initial, total }: Props) {
           type="button"
           onClick={loadMore}
           disabled={loading}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface disabled:opacity-60"
+          className="mt-6 inline-flex items-center gap-2 rounded-md border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface disabled:opacity-60"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {loading ? "Loading…" : `Show more reviews (${remaining})`}

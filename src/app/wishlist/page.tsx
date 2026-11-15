@@ -43,7 +43,7 @@ export default function WishlistPage() {
             </div>
             <Link
               href="/account"
-              className="shrink-0 rounded-full bg-primary px-6 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+              className="shrink-0 rounded-md bg-primary px-6 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
             >
               Sign in
             </Link>
@@ -66,7 +66,7 @@ export default function WishlistPage() {
             <button
               type="button"
               onClick={reload}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-dark px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-dark px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
             >
               <RotateCw className="h-4 w-4" aria-hidden="true" /> Try again
             </button>
@@ -89,7 +89,7 @@ export default function WishlistPage() {
               <p className="max-w-sm text-sm text-muted">Tap the heart on any saree to save it here for later.</p>
               <Link
                 href="/sarees"
-                className="mt-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+                className="mt-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
               >
                 Explore Sarees
               </Link>

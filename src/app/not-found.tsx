@@ -25,13 +25,13 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/"
-            className="rounded-full bg-primary px-7 py-3 text-base font-medium text-surface transition-opacity hover:opacity-90"
+            className="rounded-md bg-primary px-7 py-3 text-base font-medium text-surface transition-opacity hover:opacity-90"
           >
             Back to Home
           </Link>
           <Link
             href="/sarees"
-            className="rounded-full border border-primary px-7 py-3 text-base font-medium text-primary transition-colors hover:bg-primary hover:text-surface"
+            className="rounded-md border border-primary px-7 py-3 text-base font-medium text-primary transition-colors hover:bg-primary hover:text-surface"
           >
             Shop Sarees
           </Link>
@@ -41,7 +41,7 @@ export default function NotFound() {
           Need help? Email us at{" "}
           <a
             href={`mailto:${siteConfig.contact.email}`}
-            className="text-primary underline underline-offset-4 hover:text-secondary"
+            className="text-primary underline underline-offset-4 hover:text-gold"
           >
             {siteConfig.contact.email}
           </a>

@@ -64,14 +64,14 @@ export default function PlaceOrderPanel(p: Props) {
           Offers &amp; coupons
         </h2>
         {p.coupon && p.quote?.coupon ? (
-          <div className="flex items-center justify-between gap-3 rounded-md border border-green-200 bg-green-50 px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-md border border-success/30 bg-success/10 px-4 py-3">
             <div className="min-w-0 text-sm">
-              <p className="font-semibold text-green-800">
+              <p className="font-semibold text-success">
                 <span className="font-mono">{p.quote.coupon.code}</span> applied
                 — you save {formatINR(p.quote.coupon.discount)}
               </p>
               {p.quote.coupon.description && (
-                <p className="text-green-900/80">
+                <p className="text-success/90">
                   {p.quote.coupon.description}
                 </p>
               )}
@@ -80,7 +80,7 @@ export default function PlaceOrderPanel(p: Props) {
               type="button"
               onClick={p.onRemoveCoupon}
               aria-label={`Remove coupon ${p.quote.coupon.code}`}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-green-900 hover:bg-green-100"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-success hover:bg-success/15"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" /> Remove
             </button>
@@ -213,7 +213,7 @@ export default function PlaceOrderPanel(p: Props) {
             </button>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted">
               <ShieldCheck
-                className="h-4 w-4 text-green-700"
+                className="h-4 w-4 text-success"
                 aria-hidden="true"
               />{" "}
               By placing this order you agree to our terms and returns policy.

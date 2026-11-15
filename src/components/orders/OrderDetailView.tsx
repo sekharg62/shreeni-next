@@ -26,7 +26,7 @@ export function CopyOrderNumber({ value }: { value: string }) {
       aria-label={copied ? "Order ID copied" : "Copy order ID"}
       className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-background hover:text-primary"
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-green-700" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+      {copied ? <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
       {copied ? "Copied" : "Copy"}
     </button>
   );
@@ -145,7 +145,7 @@ export default function OrderDetailView({ order, actions, showHeader = true }: {
           {order.payment && (
             <p className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-dark">{PAYMENT_LABEL[order.payment.provider] ?? order.payment.provider}</span>
-              <span className={`font-semibold ${order.payment.status === "PAID" ? "text-green-700" : order.payment.status === "FAILED" ? "text-red-700" : "text-muted"}`}>
+              <span className={`font-semibold ${order.payment.status === "PAID" ? "text-success" : order.payment.status === "FAILED" ? "text-red-700" : "text-muted"}`}>
                 {PAYMENT_STATUS[order.payment.status]}
               </span>
             </p>
@@ -156,14 +156,14 @@ export default function OrderDetailView({ order, actions, showHeader = true }: {
               <dd className="text-dark">{formatINR(order.subtotal)}</dd>
             </div>
             {order.discountTotal > 0 && (
-              <div className="flex justify-between text-green-700">
+              <div className="flex justify-between text-success">
                 <dt>Coupon {order.discountCode}</dt>
                 <dd>−{formatINR(order.discountTotal)}</dd>
               </div>
             )}
             <div className="flex justify-between">
               <dt className="text-muted">Shipping</dt>
-              <dd className={order.shippingTotal === 0 ? "font-medium text-green-700" : "text-dark"}>
+              <dd className={order.shippingTotal === 0 ? "font-medium text-success" : "text-dark"}>
                 {order.shippingTotal === 0 ? "Free" : formatINR(order.shippingTotal)}
               </dd>
             </div>

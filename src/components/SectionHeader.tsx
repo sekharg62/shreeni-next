@@ -21,7 +21,7 @@ export default function SectionHeader({
       ].join(" ")}
     >
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
           {eyebrow}
         </p>
       )}

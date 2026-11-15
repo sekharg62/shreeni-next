@@ -58,7 +58,7 @@ export default function HelpCenterPage() {
       <section className="bg-surface py-16 sm:py-20">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">Help Center</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Help Center</p>
             <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-dark sm:text-5xl">How can we help?</h1>
             <div className="mx-auto mt-6 h-0.5 w-16 bg-secondary" />
             <p className="mt-6 text-lg leading-relaxed text-muted">
@@ -134,7 +134,7 @@ export default function HelpCenterPage() {
             </div>
             <Link
               href="/account/support/new"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-surface px-6 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-background"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-surface px-6 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-background"
             >
               <LifeBuoy className="h-4 w-4" aria-hidden="true" /> Raise a request
             </Link>

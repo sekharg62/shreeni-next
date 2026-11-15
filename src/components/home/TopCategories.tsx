@@ -307,7 +307,7 @@ export default async function TopCategories() {
     >
       <Container>
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             Categories
           </p>
           <h2
@@ -329,7 +329,7 @@ export default async function TopCategories() {
         <div className="mt-10 text-center sm:mt-12">
           <Link
             href="/sarees"
-            className="group inline-flex items-center gap-2 rounded-full border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="group inline-flex items-center gap-2 rounded-md border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             {hasMore ? `View all ${meta.total} weaves` : "Shop all weaves"}
             <ArrowRight

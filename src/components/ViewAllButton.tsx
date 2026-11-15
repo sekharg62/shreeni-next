@@ -27,7 +27,7 @@ export default function ViewAllButton({
     <div className="mt-12 flex justify-center">
       <Link
         href={href}
-        className={`group inline-flex items-center gap-2 rounded-full border px-8 py-3 text-sm font-semibold uppercase tracking-wider transition-colors ${styles}`}
+        className={`group inline-flex items-center gap-2 rounded-md border px-8 py-3 text-sm font-semibold uppercase tracking-wider transition-colors ${styles}`}
       >
         {label}
         <ArrowRight

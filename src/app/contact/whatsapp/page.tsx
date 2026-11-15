@@ -108,7 +108,7 @@ export default function WhatsAppPage() {
             </ul>
             <p className="mt-8 text-sm text-muted">
               Prefer something else?{" "}
-              <Link href="/contact/help" className="font-medium text-primary underline underline-offset-4 hover:text-secondary">
+              <Link href="/contact/help" className="font-medium text-primary underline underline-offset-4 hover:text-gold">
                 See all the ways to reach us
               </Link>
               .

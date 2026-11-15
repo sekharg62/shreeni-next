@@ -19,13 +19,13 @@ export default function ProductError({ error, retry }: { error: unknown; retry: 
           <button
             type="button"
             onClick={() => retry()}
-            className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+            className="rounded-md bg-primary px-7 py-3 text-sm font-medium text-surface transition-opacity hover:opacity-90"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="rounded-full border border-primary px-7 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-surface"
+            className="rounded-md border border-primary px-7 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-surface"
           >
             Back to Home
           </Link>

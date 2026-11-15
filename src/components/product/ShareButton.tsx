@@ -90,7 +90,7 @@ export default function ShareButton({ path, title, className = "" }: Props) {
       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-dark transition duration-200 hover:border-primary hover:text-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
     >
       {copied ? (
-        <Check className="h-5 w-5 text-green-700" aria-hidden="true" />
+        <Check className="h-5 w-5 text-success" aria-hidden="true" />
       ) : (
         <Share2 className="h-5 w-5" aria-hidden="true" />
       )}

@@ -274,7 +274,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{p.name}</span>
                         <span className="mt-0.5 flex items-baseline gap-2 text-xs">
-                          <span className="font-semibold text-secondary">{formatINR(p.price)}</span>
+                          <span className="font-semibold text-gold">{formatINR(p.price)}</span>
                           {p.compareAtPrice != null && p.compareAtPrice > p.price && (
                             <span className="text-muted line-through">{formatINR(p.compareAtPrice)}</span>
                           )}

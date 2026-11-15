@@ -71,7 +71,7 @@ function Totals({ items, subtotal, quote }: { items: CartItem[]; subtotal: numbe
         <dd className="font-medium text-dark">{formatINR(quote?.subtotal ?? subtotal)}</dd>
       </div>
       {quote?.coupon && (
-        <div className="flex justify-between text-green-700">
+        <div className="flex justify-between text-success">
           <dt>
             Coupon <span className="font-mono">{quote.coupon.code}</span>
           </dt>
@@ -80,7 +80,7 @@ function Totals({ items, subtotal, quote }: { items: CartItem[]; subtotal: numbe
       )}
       <div className="flex justify-between">
         <dt className="text-muted">Shipping</dt>
-        <dd className={quote && quote.shippingTotal > 0 ? "text-dark" : "font-medium text-green-700"}>
+        <dd className={quote && quote.shippingTotal > 0 ? "text-dark" : "font-medium text-success"}>
           {quote && quote.shippingTotal > 0 ? formatINR(quote.shippingTotal) : "Free"}
         </dd>
       </div>
@@ -89,7 +89,7 @@ function Totals({ items, subtotal, quote }: { items: CartItem[]; subtotal: numbe
         <dd className="font-serif text-lg font-semibold text-dark">{formatINR(total)}</dd>
       </div>
       {savings > 0 && (
-        <p className="rounded-lg bg-green-50 px-3 py-2 text-center text-xs font-semibold text-green-800">
+        <p className="rounded-lg bg-success/10 px-3 py-2 text-center text-xs font-semibold text-success">
           You save {formatINR(savings)} on this order
         </p>
       )}

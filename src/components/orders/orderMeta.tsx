@@ -6,7 +6,7 @@ export const ORDER_STATUS_META: Record<OrderStatus, { label: string; className: 
   CONFIRMED: { label: "Confirmed", className: "bg-sky-50 text-sky-800 ring-sky-200" },
   PACKED: { label: "Packed", className: "bg-indigo-50 text-indigo-800 ring-indigo-200" },
   SHIPPED: { label: "Shipped", className: "bg-violet-50 text-violet-800 ring-violet-200" },
-  DELIVERED: { label: "Delivered", className: "bg-green-50 text-green-800 ring-green-200" },
+  DELIVERED: { label: "Delivered", className: "bg-success/10 text-success ring-success/30" },
   CANCELLED: { label: "Cancelled", className: "bg-red-50 text-red-700 ring-red-200" },
   RETURNED: { label: "Returned", className: "bg-background text-muted ring-border" },
 };

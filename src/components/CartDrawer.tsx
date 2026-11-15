@@ -70,7 +70,7 @@ export default function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between px-5 pb-4 pt-5">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-secondary">Shreeni</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">Shreeni</p>
             <h2 className="mt-0.5 flex items-center gap-2 font-serif text-2xl font-semibold text-dark">
               Your Bag
               {itemCount > 0 && (
@@ -126,7 +126,7 @@ export default function CartDrawer() {
                   <dd className="font-serif text-xl font-semibold text-dark">{formatINR(subtotal)}</dd>
                 </div>
                 {savings > 0 && (
-                  <div className="flex items-center justify-between text-green-700">
+                  <div className="flex items-center justify-between text-success">
                     <dt>You save</dt>
                     <dd className="font-semibold">{formatINR(savings)}</dd>
                   </div>
@@ -309,7 +309,7 @@ function EmptyBag({ onClose }: { onClose: () => void }) {
       >
         Explore sarees <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
-      <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.25em] text-secondary">Popular weaves</p>
+      <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">Popular weaves</p>
       <ul className="mt-3 flex flex-wrap justify-center gap-2">
         {POPULAR.map((w) => (
           <li key={w.href}>
@@ -359,7 +359,7 @@ function AlsoLike({
 
   return (
     <section aria-label="You may also like" className="mt-2 border-t border-border px-5 pb-5 pt-5">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-secondary">You may also like</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">You may also like</p>
       <ul className="no-scrollbar -mx-5 mt-3 flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5">
         {shown.map((p) => (
           <li key={p.id} className="w-[124px] shrink-0 snap-start">

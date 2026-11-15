@@ -136,7 +136,7 @@ async function CategoryProducts({
         <p className="mt-2 text-sm text-muted">Our weavers are finishing this collection. Please check back soon.</p>
         <Link
           href="/"
-          className="mt-6 inline-flex rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+          className="mt-6 inline-flex rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-90"
         >
           Continue shopping
         </Link>
@@ -153,7 +153,7 @@ async function CategoryProducts({
         <Link
           href={`${basePath}${toSearch({ ...filters, ...EMPTY_FILTERS, page: 1 })}`}
           scroll={false}
-          className="mt-6 inline-flex rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-90"
+          className="mt-6 inline-flex rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-surface transition-opacity hover:opacity-90"
         >
           Clear filters
         </Link>

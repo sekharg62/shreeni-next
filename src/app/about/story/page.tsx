@@ -112,7 +112,7 @@ function LoomIllustration() {
 }
 
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return <p className={`text-[11px] font-semibold uppercase tracking-[0.3em] ${light ? "text-secondary" : "text-secondary"}`}>{children}</p>;
+  return <p className={`text-[11px] font-semibold uppercase tracking-[0.3em] ${light ? "text-secondary" : "text-gold"}`}>{children}</p>;
 }
 
 export default async function OurStoryPage() {
@@ -265,7 +265,7 @@ export default async function OurStoryPage() {
               the memories of everyone who wears it.
             </blockquote>
             <Rule center />
-            <figcaption className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-secondary">
+            <figcaption className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">
               The {siteConfig.name} team
             </figcaption>
           </figure>

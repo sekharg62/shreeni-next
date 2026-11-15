@@ -69,8 +69,8 @@ export default function OrderConfirmation({ orderNumber }: { orderNumber: string
 
   return (
     <div className="space-y-8">
-      <div className="rounded-lg border border-green-200 bg-green-50/60 p-6 text-center sm:p-10">
-        <CheckCircle2 className="mx-auto h-14 w-14 text-green-600" aria-hidden="true" />
+      <div className="rounded-lg border border-success/30 bg-success/5 p-6 text-center sm:p-10">
+        <CheckCircle2 className="mx-auto h-14 w-14 text-success" aria-hidden="true" />
         <h1 className="mt-4 font-serif text-3xl font-semibold text-dark sm:text-4xl">
           Thank you{firstName ? `, ${firstName}` : ""}!
         </h1>
@@ -93,13 +93,13 @@ export default function OrderConfirmation({ orderNumber }: { orderNumber: string
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href={trackHref}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
           >
             <Package className="h-4 w-4" aria-hidden="true" /> {status === "signed-in" ? "View order" : "Track order"}
           </Link>
           <Link
             href="/sarees"
-            className="inline-flex items-center justify-center rounded-full border border-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-surface"
+            className="inline-flex items-center justify-center rounded-md border border-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-surface"
           >
             Continue shopping
           </Link>

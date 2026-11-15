@@ -19,7 +19,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+    "inline-flex items-center justify-center gap-2 rounded-md font-semibold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 
   let variantStyles: string;
   switch (variant) {

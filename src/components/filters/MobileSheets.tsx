@@ -216,7 +216,7 @@ export function FilterSheet({
           type="button"
           onClick={() => setDraft((d) => ({ ...d, ...EMPTY_FILTERS, page: 1 }))}
           disabled={filterCount(draft) === 0}
-          className="flex-1 rounded-full border border-border px-4 py-3 text-sm font-semibold text-dark disabled:opacity-40"
+          className="flex-1 rounded-md border border-border px-4 py-3 text-sm font-semibold text-dark disabled:opacity-40"
         >
           Clear all
         </button>
@@ -226,7 +226,7 @@ export function FilterSheet({
             onApply(draft);
             onClose();
           }}
-          className="flex-[2] rounded-full bg-primary px-4 py-3 text-sm font-semibold text-surface transition-colors hover:bg-dark"
+          className="flex-[2] rounded-md bg-primary px-4 py-3 text-sm font-semibold text-surface transition-colors hover:bg-dark"
         >
           {counting
             ? "Updating…"

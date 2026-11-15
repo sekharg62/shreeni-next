@@ -66,7 +66,7 @@ export default function MyOrderList() {
         <button
           type="button"
           onClick={() => load(1)}
-          className="inline-flex items-center gap-2 rounded-full border border-dark px-5 py-2 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
+          className="inline-flex items-center gap-2 rounded-md border border-dark px-5 py-2 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
         >
           <RotateCw className="h-4 w-4" aria-hidden="true" /> Try again
         </button>
@@ -84,7 +84,7 @@ export default function MyOrderList() {
         <p className="max-w-sm text-sm text-muted">When you place an order, you can follow it here — from confirmation to your doorstep.</p>
         <Link
           href="/sarees"
-          className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+          className="mt-2 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
         >
           Start shopping
         </Link>
@@ -143,7 +143,7 @@ export default function MyOrderList() {
             type="button"
             onClick={() => load(page + 1)}
             disabled={state === "more"}
-            className="inline-flex items-center gap-2 rounded-full border border-dark px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-md border border-dark px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface disabled:opacity-60"
           >
             {state === "more" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />} Load more
           </button>

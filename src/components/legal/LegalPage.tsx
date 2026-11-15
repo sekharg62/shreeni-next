@@ -32,7 +32,7 @@ export default function LegalPage({ title, summary, lastUpdated, sections, relat
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: title }]} />
 
         <header className="mx-auto mt-8 max-w-3xl text-center sm:mt-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">Legal</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">Legal</p>
           <h1 className="mt-2 font-serif text-3xl font-semibold text-primary sm:text-4xl">{title}</h1>
           <span aria-hidden="true" className="mx-auto mt-4 flex w-fit items-center gap-1.5 text-secondary">
             <span className="h-px w-8 bg-current" />
@@ -57,7 +57,7 @@ export default function LegalPage({ title, summary, lastUpdated, sections, relat
 
         <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
           <nav aria-label="Contents" className="lg:sticky lg:top-24 lg:self-start">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-secondary">Contents</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">Contents</p>
             <ol className="mt-3 space-y-1.5 border-l border-border text-sm">
               {sections.map((s, i) => (
                 <li key={s.id}>
@@ -76,7 +76,7 @@ export default function LegalPage({ title, summary, lastUpdated, sections, relat
             {sections.map((s, i) => (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-28">
                 <h2 id={`${s.id}-title`} className="font-serif text-xl font-semibold text-dark sm:text-2xl">
-                  <span className="mr-2 text-secondary">{i + 1}.</span>
+                  <span className="mr-2 text-gold">{i + 1}.</span>
                   {s.title}
                 </h2>
                 <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-dark/80">{s.body}</div>
@@ -110,7 +110,7 @@ export function LegalList({ children }: { children: ReactNode }) {
 
 /** Inline link styled for legal text. */
 export function LegalLink({ href, children }: { href: string; children: ReactNode }) {
-  const cls = "font-medium text-primary underline underline-offset-4 hover:text-secondary";
+  const cls = "font-medium text-primary underline underline-offset-4 hover:text-gold";
   return href.startsWith("/") ? (
     <Link href={href} className={cls}>
       {children}

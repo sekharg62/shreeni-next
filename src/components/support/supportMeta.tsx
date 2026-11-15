@@ -26,7 +26,7 @@ export const REASON_ORDER: SupportReason[] = [
 const STATUS_META: Record<SupportStatus, { label: string; className: string }> = {
   OPEN: { label: "Open", className: "bg-amber-50 text-amber-800 ring-amber-200" },
   IN_PROGRESS: { label: "In progress", className: "bg-sky-50 text-sky-800 ring-sky-200" },
-  RESOLVED: { label: "Resolved", className: "bg-green-50 text-green-800 ring-green-200" },
+  RESOLVED: { label: "Resolved", className: "bg-success/10 text-success ring-success/30" },
   CLOSED: { label: "Closed", className: "bg-background text-muted ring-border" },
 };
 

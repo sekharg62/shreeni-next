@@ -297,7 +297,7 @@ function MegaPanel({
 
 function PanelTitle({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-secondary">
+    <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">
       <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 border border-secondary" />
       {children}
     </p>

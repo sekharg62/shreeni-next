@@ -96,7 +96,7 @@ export default function ProductCard({ product }: { product: ProductCardItem }) {
         >
           <Heart
             className={`h-[18px] w-[18px] drop-shadow transition-colors ${
-              wishlisted ? `fill-red-500 text-red-500 ${tapped ? "heart-pop" : ""}` : ""
+              wishlisted ? `fill-primary text-primary ${tapped ? "heart-pop" : ""}` : ""
             }`}
             strokeWidth={1.75}
             aria-hidden="true"
@@ -124,7 +124,7 @@ export default function ProductCard({ product }: { product: ProductCardItem }) {
 
       <div className="flex flex-1 flex-col px-0.5 pt-3 sm:pt-4">
         {/* Always one line tall, so names and prices line up across a row. */}
-        <p className="h-[1lh] truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary sm:text-[11px]">
+        <p className="h-[1lh] truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-gold sm:text-[11px]">
           {product.categoryName ?? ""}
         </p>
         {/* Always 2 lines tall (longer names end in "…"). */}

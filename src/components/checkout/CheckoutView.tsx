@@ -57,7 +57,7 @@ function Section({ step, title, done, children }: { step: number; title: string;
         <span
           aria-hidden="true"
           className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold ${
-            done ? "bg-secondary text-surface" : "border-2 border-secondary text-secondary"
+            done ? "bg-secondary text-surface" : "border-2 border-secondary text-gold"
           }`}
         >
           {done ? <CheckCircle2 className="h-4 w-4" /> : step}
@@ -304,7 +304,7 @@ export default function CheckoutView() {
                 </dd>
               </div>
             </dl>
-            <button type="button" onClick={() => setReview(null)} className="mt-5 text-sm font-semibold text-primary hover:text-secondary">
+            <button type="button" onClick={() => setReview(null)} className="mt-5 text-sm font-semibold text-primary hover:text-gold">
               Change details
             </button>
           </div>
@@ -324,7 +324,7 @@ export default function CheckoutView() {
           />
           {!signedIn && (
             <p className="text-center text-sm text-muted">
-              <Link href="/account?mode=signup&next=/checkout" className="font-semibold text-primary hover:text-secondary">
+              <Link href="/account?mode=signup&next=/checkout" className="font-semibold text-primary hover:text-gold">
                 Create an account
               </Link>{" "}
               to save this address — next time checkout is just one tap.
@@ -352,7 +352,7 @@ export default function CheckoutView() {
           </p>
         )}
         {changed && blocked.length === 0 && (
-          <p role="status" className="rounded-lg border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
+          <p role="status" className="rounded-xl border border-secondary/30 bg-secondary/5 p-4 text-sm text-dark">
             Some prices or stock changed since you added these items. Your order summary shows the latest.
           </p>
         )}
@@ -383,7 +383,7 @@ export default function CheckoutView() {
                     signOut();
                     toast.info("Signed out — you can continue as a guest");
                   }}
-                  className="font-semibold text-primary hover:text-secondary"
+                  className="font-semibold text-primary hover:text-gold"
                 >
                   Sign out
                 </button>
@@ -476,7 +476,7 @@ export default function CheckoutView() {
         </Section>
 
         <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
-          <Link href="/" className="text-sm font-semibold text-primary hover:text-secondary">
+          <Link href="/" className="text-sm font-semibold text-primary hover:text-gold">
             ← Continue shopping
           </Link>
           <button

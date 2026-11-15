@@ -9,11 +9,13 @@
   /* Brand palette */
   --color-primary: #650f25; /* Deep Burgundy  — buttons, links, CTAs */
   --color-secondary: #b88646; /* Antique Gold   — accents, borders, icons */
+  --color-gold: #8f6532; /* Deep Gold — small gold TEXT on light backgrounds (4.66:1 on ivory; antique gold is only 2.91:1) */
   --color-background: #f8f3ea; /* Warm Ivory     — page background */
   --color-surface: #fffdf9; /* Soft White     — cards, navbar, modals */
   --color-dark: #32151b; /* Espresso Burgundy — footer, headings */
   --color-muted: #786b63; /* Warm Taupe     — secondary text */
   --color-border: #e9dcc8; /* Champagne Beige — dividers, borders */
+  --color-success: #2f6b45; /* Forest Green — savings, "Free", success (5.74:1 on ivory) */
 
   /* Foreground alias used by base body styles */
   --color-foreground: var(--color-dark);

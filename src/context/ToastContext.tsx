@@ -43,7 +43,7 @@ const VARIANTS: Record<
   ToastType,
   { icon: LucideIcon; iconColor: string; bar: string }
 > = {
-  success: { icon: CheckCircle2, iconColor: "text-green-600", bar: "bg-green-600" },
+  success: { icon: CheckCircle2, iconColor: "text-success", bar: "bg-success" },
   error: { icon: XCircle, iconColor: "text-red-600", bar: "bg-red-600" },
   warning: { icon: AlertTriangle, iconColor: "text-amber-500", bar: "bg-amber-500" },
   info: { icon: Info, iconColor: "text-primary", bar: "bg-primary" },

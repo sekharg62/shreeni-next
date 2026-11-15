@@ -29,7 +29,7 @@ export default function SupportPage() {
             </div>
             <Link
               href="/account/support/new"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
             >
               <Plus className="h-4 w-4" aria-hidden="true" /> New request
             </Link>

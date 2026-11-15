@@ -14,7 +14,7 @@ export default function CheckoutPage() {
     <section className="py-10 sm:py-14">
       <Container>
         <header className="mb-8">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-secondary">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Secure checkout
           </p>
           <h1 className="mt-2 font-serif text-3xl font-semibold text-dark sm:text-4xl">Checkout</h1>

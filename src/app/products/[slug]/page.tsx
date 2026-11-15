@@ -119,12 +119,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                 (category.slug ? (
                   <Link
                     href={`/sarees/${category.slug}`}
-                    className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary transition-colors hover:text-primary"
+                    className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold transition-colors hover:text-primary"
                   >
                     {category.name}
                   </Link>
                 ) : (
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-secondary">{category.name}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">{category.name}</p>
                 ))}
               <div className="mt-2 flex items-start justify-between gap-4">
                 <h1 className="font-serif text-3xl font-semibold leading-tight text-dark sm:text-4xl">{product.name}</h1>

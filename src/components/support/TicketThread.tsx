@@ -158,7 +158,7 @@ export default function TicketThread({ id }: { id: string }) {
             <button
               type="button"
               onClick={() => void load()}
-              className="inline-flex items-center gap-2 rounded-full border border-dark px-5 py-2 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
+              className="inline-flex items-center gap-2 rounded-md border border-dark px-5 py-2 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
             >
               <RotateCw className="h-4 w-4" aria-hidden="true" /> Try again
             </button>
@@ -218,7 +218,7 @@ export default function TicketThread({ id }: { id: string }) {
       <div ref={endRef} />
 
       {ticket.status === "RESOLVED" && (
-        <p className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900">
+        <p className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/10 px-4 py-3 text-sm text-success">
           <CircleCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           We&apos;ve marked this as resolved. Still need help? Just reply and we&apos;ll pick it up again.
         </p>
@@ -232,7 +232,7 @@ export default function TicketThread({ id }: { id: string }) {
           </p>
           <Link
             href="/account/support/new"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
           >
             <Plus className="h-4 w-4" aria-hidden="true" /> New request
           </Link>
@@ -282,7 +282,7 @@ export default function TicketThread({ id }: { id: string }) {
               <button
                 type="submit"
                 disabled={sending || length === 0}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark disabled:opacity-50"
               >
                 <SendHorizontal className="h-4 w-4" aria-hidden="true" />
                 {sending ? "Sending…" : "Send"}

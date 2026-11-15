@@ -101,7 +101,7 @@ export default function AddressFields({ value, onChange, errors, idPrefix = "add
     lookup.status === "loading" ? (
       <Loader2 className="h-4 w-4 animate-spin text-muted" aria-hidden="true" />
     ) : stateMatches ? (
-      <CircleCheck className="h-4 w-4 text-green-600" aria-label="Pincode matches the state" />
+      <CircleCheck className="h-4 w-4 text-success" aria-label="Pincode matches the state" />
     ) : pinError || stateError ? (
       <CircleAlert className="h-4 w-4 text-red-600" aria-hidden="true" />
     ) : null;

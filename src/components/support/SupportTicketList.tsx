@@ -67,7 +67,7 @@ export default function SupportTicketList() {
         <button
           type="button"
           onClick={() => load(1)}
-          className="inline-flex items-center gap-2 rounded-full border border-dark px-5 py-2 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
+          className="inline-flex items-center gap-2 rounded-md border border-dark px-5 py-2 text-xs font-semibold uppercase tracking-wider text-dark transition-colors hover:bg-dark hover:text-surface"
         >
           <RotateCw className="h-4 w-4" aria-hidden="true" /> Try again
         </button>
@@ -87,7 +87,7 @@ export default function SupportTicketList() {
         </p>
         <Link
           href="/account/support/new"
-          className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
+          className="mt-2 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-wider text-surface transition-colors hover:bg-dark"
         >
           <Plus className="h-4 w-4" aria-hidden="true" /> New request
         </Link>
@@ -143,7 +143,7 @@ export default function SupportTicketList() {
             type="button"
             onClick={() => load(page + 1)}
             disabled={state === "more"}
-            className="rounded-full border border-border px-6 py-2.5 text-sm font-semibold text-dark transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
+            className="rounded-md border border-border px-6 py-2.5 text-sm font-semibold text-dark transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
           >
             {state === "more" ? "Loading…" : "Show older requests"}
           </button>

@@ -92,7 +92,7 @@ function AddressEditor({
           type="submit"
           disabled={busy}
           aria-busy={busy}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-dark disabled:opacity-60"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {busy ? "Saving…" : submitLabel}
@@ -335,7 +335,7 @@ export default function AddressBook({ mode, selectedId, onSelect, prefill }: Pro
                         <button
                           type="button"
                           onClick={() => setForm({ mode: "edit", address: a })}
-                          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-secondary"
+                          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-gold"
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
                         </button>
