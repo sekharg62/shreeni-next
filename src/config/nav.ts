@@ -28,6 +28,7 @@ export const navLinks: NavLink[] = [
       { label: "Craftsmanship", href: "/about/craftsmanship" },
     ],
   },
+  { label: "Journal", href: "/journal" },
   {
     label: "Contact",
     href: "/contact/help",

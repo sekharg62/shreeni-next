@@ -3,6 +3,17 @@ export const ENDPOINTS = {
   banners: {
     list: "/banners",
   },
+  journal: {
+    /** ?page=&limit=&category=&tag=&author=&featured= — live posts, newest first */
+    posts: "/journal/posts",
+    /** a live post, or { redirectTo } for a renamed slug */
+    post: (slug: string) => `/journal/posts/${encodeURIComponent(slug)}`,
+    categories: "/journal/categories",
+    category: (slug: string) => `/journal/categories/${encodeURIComponent(slug)}`,
+    author: (slug: string) => `/journal/authors/${encodeURIComponent(slug)}`,
+    /** every live post (sitemap + RSS) */
+    feed: "/journal/feed",
+  },
   homePicks: {
     /** ?limit= (1–24) — the admin's "Handpicked for You" products, live ones only, in order */
     list: "/home-picks",

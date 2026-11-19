@@ -7,6 +7,7 @@
 export const CACHE_TAGS = {
   banners: "banners",
   homePicks: "home-picks",
+  journal: "journal",
   categories: "categories",
   products: "products",
   reviews: "reviews",

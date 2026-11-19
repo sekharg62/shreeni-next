@@ -12,6 +12,7 @@ const shopLinks = [
   { label: "Murshidabad Silk", href: "/sarees/murshidabad-silk" },
   { label: "Tant Sarees", href: "/sarees/tant" },
   { label: "All Sarees", href: "/sarees" },
+  { label: "The Journal", href: "/journal" },
 ];
 
 const helpLinks = [
