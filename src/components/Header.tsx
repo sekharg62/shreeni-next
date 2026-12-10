@@ -54,8 +54,8 @@ export default async function Header() {
           <Image
             src="/logo.webp"
             alt={`${siteConfig.name} Sarees`}
-            width={800}
-            height={531}
+            width={1260}
+            height={641}
             priority
             unoptimized
             className="h-12 w-auto transition-[height] duration-300 md:h-[68px] md:group-data-[scrolled=true]/hdr:h-12"

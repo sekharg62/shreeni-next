@@ -151,8 +151,8 @@ export default function Footer() {
               <Image
                 src="/logo.webp"
                 alt={`${siteConfig.name} Sarees`}
-                width={800}
-                height={531}
+                width={1260}
+                height={641}
                 unoptimized
                 // Soft light halo so the crimson lettering stays legible on the dark burgundy footer.
                 className="h-24 w-auto [filter:drop-shadow(0_0_6px_rgba(255,253,249,0.22))]"
