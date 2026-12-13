@@ -92,7 +92,7 @@ function jsonLd(post: JournalPost) {
         "@type": "Organization",
         name: siteConfig.legalName,
         url: absoluteUrl("/"),
-        logo: { "@type": "ImageObject", url: absoluteUrl("/icons/icon-512.png") },
+        logo: { "@type": "ImageObject", url: absoluteUrl("/logo-mark.png") },
       },
     },
     {

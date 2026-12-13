@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#f8f3ea",
     theme_color: "#650f25",
-    // Lotus "S" emblem on its burgundy background. The emblem sits inside the central safe zone,
+    // Burgundy and gold "S" on white. The S sits inside the central safe zone,
     // so phones may crop the square into a circle/rounded shape ("maskable") without cutting it.
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
